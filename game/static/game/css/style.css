@@ -1,0 +1,1398 @@
+/* =========================
+   BASE
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-top: #eafaff;
+    --bg-bottom: #d7f3ff;
+
+    --card: #ffffff;
+
+    --navy: #24445a;
+    --text: #405b6b;
+    --text-light: #78909c;
+
+    --blue: #35aee8;
+    --blue-dark: #208bc2;
+    --blue-light: #dff6ff;
+
+    --yellow: #ffca55;
+    --green: #45c98c;
+    --red: #ef6a72;
+
+    --border: #b9ddea;
+
+    --radius: 24px;
+}
+
+html {
+    min-height: 100%;
+
+    font-family:
+        "Segoe UI",
+        "Noto Sans JP",
+        system-ui,
+        sans-serif;
+
+    color: var(--text);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--bg-top) 0%,
+            var(--bg-bottom) 100%
+        );
+}
+
+button {
+    font: inherit;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    width: min(100% - 32px, 620px);
+
+    margin: 0 auto;
+
+    padding:
+        48px 0
+        64px;
+}
+
+
+/* =========================
+   COMMON SCREEN
+========================= */
+
+#title-screen,
+#game-screen,
+#result-screen {
+    width: 100%;
+}
+
+section[hidden] {
+    display: none;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+#title-screen > header,
+#game-screen > header,
+#result-screen > header {
+    margin-bottom: 28px;
+
+    text-align: center;
+}
+
+header > p:first-child {
+    margin: 0 0 10px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 0.18em;
+}
+
+h1 {
+    margin:
+        0 0
+        14px;
+
+    color: var(--navy);
+
+    font-size:
+        clamp(
+            30px,
+            7vw,
+            44px
+        );
+
+    line-height: 1.35;
+}
+
+h2 {
+    color: var(--navy);
+}
+
+header > p:last-child {
+    margin: 0;
+
+    color: var(--text-light);
+
+    line-height: 1.8;
+}
+
+/* =========================
+   TITLE SCREEN
+========================= */
+
+#title-screen {
+    text-align: center;
+}
+
+
+/* =========================
+   TITLE CARDS
+========================= */
+
+#title-screen > section {
+    margin-bottom: 20px;
+    padding: 24px;
+
+    background-color: var(--card);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow:
+        0 10px 28px
+        rgba(57, 126, 158, 0.10);
+}
+
+#title-screen > section h2 {
+    margin:
+        0 0
+        18px;
+
+    font-size: 20px;
+    font-weight: 900;
+}
+
+#title-screen > section p {
+    margin:
+        10px 0;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.9;
+}
+
+#title-screen > section strong {
+    color: var(--blue-dark);
+}
+
+
+/* =========================
+   BEST SCORE
+========================= */
+
+#best-score-area {
+    text-align: center;
+}
+
+#best-score-area > p {
+    margin: 0 0 10px;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 0.14em;
+}
+
+#best-score {
+    color: #e69b16;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+
+/* =========================
+   RULE GUIDE
+========================= */
+
+#rule-guide {
+    position: relative;
+}
+
+#rule-guide::before {
+    content: "01";
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* =========================
+   GLASS GUIDE
+========================= */
+
+#glass-guide::before {
+    content: "02";
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* =========================
+   ROUND GUIDE
+========================= */
+
+#round-guide::before {
+    content: "03";
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* =========================
+   GAME START BUTTON
+========================= */
+
+#game-start-button {
+    width: 100%;
+
+    margin-top: 8px;
+    padding: 17px 24px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue-dark)
+        );
+
+    border: 0;
+    border-radius: 999px;
+
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 0 #1976a8,
+        0 12px 24px
+        rgba(53, 174, 232, 0.22);
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease;
+}
+
+#game-start-button:hover {
+    filter: brightness(1.04);
+}
+
+#game-start-button:active {
+    transform:
+        translateY(5px);
+
+    box-shadow:
+        0 1px 0 #1976a8,
+        0 5px 12px
+        rgba(53, 174, 232, 0.16);
+}
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+#game-screen {
+    text-align: center;
+}
+
+
+/* =========================
+   ROUND / TARGET
+========================= */
+
+#game-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    margin-bottom: 18px;
+}
+
+#game-status > div {
+    padding: 18px;
+
+    background-color: var(--card);
+
+    border: 2px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 22px
+        rgba(57, 126, 158, 0.08);
+}
+
+#game-status p {
+    margin: 0 0 8px;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+}
+
+#game-status strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 27px;
+    font-weight: 900;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+#target-display {
+    color: var(--blue-dark) !important;
+}
+
+
+/* =========================
+   INSTRUCTION
+========================= */
+
+#instruction-area {
+    margin-bottom: 24px;
+    padding: 20px;
+
+    background-color: var(--blue-light);
+
+    border: 2px solid var(--border);
+    border-radius: 20px;
+}
+
+#instruction-area p {
+    margin: 4px 0;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#target-message {
+    color: var(--blue-dark);
+
+    font-size: 32px;
+    font-weight: 900;
+}
+
+/* =========================
+   FINAL RESULT
+========================= */
+
+#result-screen {
+    text-align: center;
+}
+
+#result-screen > section {
+    margin-bottom: 18px;
+    padding: 24px;
+
+    background-color: var(--card);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow:
+        0 10px 28px
+        rgba(57, 126, 158, 0.10);
+}
+
+
+/* =========================
+   TOTAL / AVERAGE ERROR
+========================= */
+
+#total-error-area > p,
+#average-error-area > p,
+#score-area > p,
+#rank-area > p:first-child {
+    margin: 0 0 10px;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+}
+
+#total-error,
+#average-error {
+    color: var(--navy);
+
+    font-size: 30px;
+    font-weight: 900;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+#score-area {
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff6dc
+        ) !important;
+
+    border-color:
+        #f2d286 !important;
+}
+
+#result-score {
+    color: #e69b16;
+
+    font-size:
+        clamp(
+            44px,
+            12vw,
+            64px
+        );
+
+    font-weight: 900;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+
+/* =========================
+   RANK
+========================= */
+
+#rank-area {
+    background:
+        linear-gradient(
+            135deg,
+            #eafaff,
+            #dff6ff
+        ) !important;
+}
+
+#result-rank {
+    margin:
+        4px 0
+        14px;
+
+    color: var(--blue-dark);
+
+    font-size:
+        clamp(
+            68px,
+            18vw,
+            96px
+        );
+
+    font-weight: 900;
+    line-height: 1;
+}
+
+#rank-message {
+    margin: 0;
+
+    color: var(--navy);
+
+    font-size: 17px;
+    font-weight: 900;
+}
+
+
+/* =========================
+   ROUND RESULTS
+========================= */
+
+#result-history-area {
+    text-align: left;
+}
+
+#result-history-area h3 {
+    margin:
+        0 0
+        18px;
+
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 900;
+
+    letter-spacing: 0.12em;
+
+    text-align: center;
+}
+
+#result-history {
+    display: grid;
+    gap: 12px;
+}
+
+.result-history-item {
+    padding: 16px;
+
+    background-color: #f5fbfe;
+
+    border: 1px solid #d6ebf3;
+    border-radius: 16px;
+}
+
+.result-history-item p {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 6px 0;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.result-history-item p:first-child {
+    margin-bottom: 10px;
+
+    color: var(--blue-dark);
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   RESULT BUTTONS
+========================= */
+
+#retry-button,
+#back-title-button {
+    width: 100%;
+
+    padding: 16px 22px;
+
+    border-radius: 999px;
+
+    font-size: 15px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease;
+}
+
+
+/* PLAY AGAIN */
+
+#retry-button {
+    margin-top: 8px;
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue-dark)
+        );
+
+    border: 0;
+
+    box-shadow:
+        0 6px 0 #1976a8;
+}
+
+#retry-button:active {
+    transform:
+        translateY(5px);
+
+    box-shadow:
+        0 1px 0 #1976a8;
+}
+
+
+/* TITLE */
+
+#back-title-button {
+    color: var(--navy);
+
+    background-color: var(--card);
+
+    border:
+        2px solid var(--border);
+}
+
+#back-title-button:active {
+    transform:
+        translateY(3px);
+}
+
+
+/* =========================
+   GLASS AREA
+========================= */
+
+#glass-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 340px;
+
+    margin-bottom: 22px;
+    padding: 28px 16px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.75),
+            rgba(223, 246, 255, 0.75)
+        );
+
+    border: 2px solid var(--border);
+    border-radius: 28px;
+
+    box-shadow:
+        inset 0 -18px 35px
+        rgba(53, 174, 232, 0.05);
+}
+
+
+/* =========================
+   LIQUID
+========================= */
+
+#liquid {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 0%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #7ddcff 0%,
+            #35aee8 100%
+        );
+
+    box-shadow:
+        inset 0 8px 12px
+        rgba(255, 255, 255, 0.22);
+
+    transition:
+        height 0.02s linear;
+}
+
+
+/* =========================
+   CONTROL AREA
+========================= */
+
+#control-area {
+    margin-bottom: 20px;
+}
+
+#control-area p {
+    margin:
+        0 0
+        14px;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   POUR BUTTON
+========================= */
+
+#pour-button {
+    width: 100%;
+
+    padding: 18px 24px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4dc7f5,
+            #208bc2
+        );
+
+    border: 0;
+    border-radius: 999px;
+
+    font-size: 17px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    box-shadow:
+        0 6px 0 #176f9d,
+        0 12px 26px
+        rgba(53, 174, 232, 0.22);
+
+    transition:
+        transform 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+#pour-button:hover {
+    filter: brightness(1.04);
+}
+
+#pour-button:active {
+    transform:
+        translateY(5px);
+
+    box-shadow:
+        0 1px 0 #176f9d,
+        0 5px 12px
+        rgba(53, 174, 232, 0.15);
+}
+
+/* =========================
+   ROUND RESULT
+========================= */
+
+#round-result {
+    margin-top: 28px;
+    padding: 24px;
+
+    background-color: var(--card);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow:
+        0 12px 28px
+        rgba(57, 126, 158, 0.12);
+}
+
+#round-result h3 {
+    margin:
+        0 0
+        20px;
+
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 900;
+
+    letter-spacing: 0.14em;
+}
+
+#round-result > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 4px;
+
+    border-bottom:
+        1px solid #e1eff4;
+}
+
+#round-result > div p {
+    margin: 0;
+
+    color: var(--text-light);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 0.1em;
+}
+
+#round-result > div strong {
+    color: var(--navy);
+
+    font-size: 21px;
+    font-weight: 900;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+#round-error {
+    color: var(--red) !important;
+}
+
+
+/* =========================
+   ROUND EVALUATION
+========================= */
+
+#round-evaluation {
+    margin:
+        22px 0
+        18px;
+
+    color: var(--blue-dark);
+
+    font-size: 25px;
+    font-weight: 900;
+}
+
+
+/* =========================
+   NEXT ROUND
+========================= */
+
+#next-round-button {
+    width: 100%;
+
+    padding: 15px 20px;
+
+    color: #ffffff;
+
+    background-color: var(--navy);
+
+    border: 0;
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.12s ease,
+        background-color 0.12s ease;
+}
+
+#next-round-button:hover {
+    background-color: #19384c;
+}
+
+#next-round-button:active {
+    transform:
+        translateY(3px);
+}
+
+/* =========================
+   GLASS AREA
+========================= */
+
+#glass-area {
+    display: flex;
+    justify-content: center;
+
+    margin: 32px 0;
+}
+
+
+/* =========================
+   GLASS - STRAIGHT
+========================= */
+
+.glass {
+    position: relative;
+
+    width: 180px;
+    height: 280px;
+
+    overflow: hidden;
+
+    background-color: rgba(255, 255, 255, 0.15);
+
+    border:
+        5px solid #b9d9e8;
+
+    border-top:
+        2px solid #b9d9e8;
+
+    border-radius:
+        8px 8px
+        24px 24px;
+    
+    background-color:
+        rgba(185, 217, 232, 0.35);
+}
+
+
+/* =========================
+   LIQUID
+========================= */
+
+#liquid {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 0%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #7ddcff 0%,
+            #35aee8 100%
+        );
+
+    transition:
+        height 0.02s linear;
+}
+
+/* =========================
+   GLASS - WIDE TOP
+========================= */
+
+.glass-wide-top {
+    width: 220px;
+    height: 280px;
+
+    border: none;
+    border-radius: 0;
+
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        78% 100%,
+        22% 100%
+    );
+
+    background-color:
+        rgba(185, 217, 232, 0.35);
+}
+
+/* =========================
+   GLASS - WIDE BOTTOM
+========================= */
+
+.glass-wide-bottom {
+    width: 220px;
+    height: 280px;
+
+    border: none;
+    border-radius: 0;
+
+    clip-path: polygon(
+        22% 0%,
+        78% 0%,
+        100% 100%,
+        0% 100%
+    );
+
+    background-color:
+        rgba(185, 217, 232, 0.35);
+}
+
+/* =========================
+   GLASS - ROUND
+========================= */
+
+.glass-round {
+    width: 220px;
+    height: 280px;
+
+    border:
+        5px solid #b9d9e8;
+
+    border-radius:
+        42% 42%
+        38% 38%
+        /
+        18% 18%
+        42% 42%;
+
+    background-color:
+        rgba(185, 217, 232, 0.15);
+}
+
+/* =========================
+   GLASS - WAIST
+========================= */
+
+.glass-waist {
+    width: 220px;
+    height: 280px;
+
+    border: none;
+    border-radius: 0;
+
+    clip-path: polygon(
+        8% 0%,
+        92% 0%,
+        76% 25%,
+        66% 42%,
+        66% 58%,
+        76% 75%,
+        92% 100%,
+        8% 100%,
+        24% 75%,
+        34% 58%,
+        34% 42%,
+        24% 25%
+    );
+
+    background-color:
+        rgba(185, 217, 232, 0.35);
+}
+
+/* =========================
+   RESULT ANIMATION
+========================= */
+
+#result-screen:not([hidden]) {
+    animation:
+        result-fade-in
+        0.45s ease-out
+        both;
+}
+
+@keyframes result-fade-in {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+#result-screen:not([hidden])
+#score-area {
+    animation:
+        score-in
+        0.5s ease-out
+        0.15s both;
+}
+
+@keyframes score-in {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+#result-screen:not([hidden])
+#rank-area {
+    animation:
+        rank-in
+        0.55s ease-out
+        0.3s both;
+}
+
+@keyframes rank-in {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0.85);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+#result-screen:not([hidden])
+#result-history-area {
+    animation:
+        history-in
+        0.5s ease-out
+        0.45s both;
+}
+
+@keyframes history-in {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+/* =========================
+   5分ゲーム ポータルリンク
+========================= */
+
+.portal-link-section {
+    margin-top: 30px;
+    padding-top: 24px;
+
+    border-top:
+        1px solid var(--border);
+
+    text-align: center;
+}
+
+.portal-link-section p {
+    margin:
+        0 0
+        12px;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.portal-link {
+    display: inline-block;
+
+    padding:
+        12px 22px;
+
+    color: var(--blue-dark);
+
+    background-color:
+        rgba(255, 255, 255, 0.65);
+
+    border:
+        2px solid var(--border);
+
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    text-decoration: none;
+
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.portal-link:hover {
+    color: #ffffff;
+
+    background-color:
+        var(--blue);
+
+    border-color:
+        var(--blue);
+
+    transform:
+        translateY(-2px);
+}
+
+.portal-link:active {
+    transform:
+        translateY(1px);
+}
+
+/* =========================
+   MOBILE TITLE
+========================= */
+
+@media (max-width: 600px) {
+
+    #title-screen > section {
+        padding: 20px 18px;
+
+        border-radius: 20px;
+    }
+
+    #title-screen > section h2 {
+        font-size: 18px;
+    }
+
+    #title-screen > section p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    #best-score {
+        font-size: 28px;
+    }
+
+    #game-start-button {
+        padding: 16px;
+
+        font-size: 15px;
+    }
+
+    #game-status {
+        gap: 10px;
+    }
+
+    #game-status > div {
+        padding: 15px 10px;
+    }
+
+    #game-status strong {
+        font-size: 23px;
+    }
+
+    #instruction-area {
+        padding: 17px 14px;
+    }
+
+    #target-message {
+        font-size: 27px;
+    }
+
+    #glass-area {
+        min-height: 320px;
+
+        padding: 20px 10px;
+    }
+
+    #pour-button {
+        padding: 17px 16px;
+
+        font-size: 16px;
+    }
+
+    #round-result {
+        padding: 20px 18px;
+    }
+
+     #result-screen > section {
+        padding: 20px 18px;
+
+        border-radius: 20px;
+    }
+
+    #total-error,
+    #average-error {
+        font-size: 26px;
+    }
+
+    #rank-message {
+        font-size: 15px;
+    }
+
+    .result-history-item {
+        padding: 14px;
+    }
+
+    #retry-button,
+    #back-title-button {
+        padding: 15px 16px;
+
+        font-size: 14px;
+    }
+
+    #result-screen,
+    #score-area,
+    #rank-area,
+    #result-history-area {
+        animation: none !important;
+    }
+
+    .portal-link-section {
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .portal-link-section p {
+        font-size: 12px;
+    }
+
+    .portal-link {
+        width: 100%;
+        max-width: 320px;
+
+        padding:
+            12px 16px;
+
+        font-size: 13px;
+    }
+}
